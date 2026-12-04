@@ -1,0 +1,106 @@
+"""
+Nombre: José David Gómez Olivares
+Grupo:213022_216
+Programa: Ingeniería Electrónica
+Código fuente: autoría propia
+
+Este es el código para el siguiente problema
+Una matriz registra las horas trabajadas por un equipo durante la semana con el siguiente formato:
+[Nombre del recurso, Lunes, Martes, Miércoles, Jueves, Viernes]
+Se requiere calcular el total de horas semanales por persona y clasificar su jornada laboral.
+Requisitos de desarrollo:
+    *Matriz:
+        Crear una matriz con 4 recursos, registrando las horas trabajadas cada día (valores numéricos).
+    *Módulos:
+        Implemetar una función que:
+            -Calcule la suma total de horas semanales por recurso.
+            -Clasifique la jornada laboral.
+    *Lógica de negocio:
+        -Si el total de horas semanales es mayor a 40, clasificar como “Sobretiempo”.
+        -Si no excede el umbral, clasificar como “Horario estándar”.
+    *Salida:
+        Mostrar el nombre de cada recurso, el total de horas semanales trabajadas y la clasificación 
+        de su jornada.
+"""
+
+def horas_recurso(recurso):
+    """
+    La función se usa para almacenar las horas trabajadas por cada recurso en cada día de la semana.
+    """
+    horas_trabajadas = []
+    semana = ["lunes", "martes", "miércoles", "jueves", "viernes"]
+    for i in semana:
+        while True:
+            """
+            Este bucle while se usa para validar la entrada del usuario, asegurando que se ingresen
+            horas válidas para cada día de la semana. Si el usuario ingresa un valor no numérico o
+            un número negativo, se le pedirá que ingrese nuevamente el valor.
+            """
+            try:
+                horas = float(input(f"Ingrese la cantidad de horas trabajadas por {recurso} el día {i}: "))
+                if horas < 0:
+                    print("Por favor, ingrese un número positivo.")
+                    continue
+                else:
+                    break
+            except ValueError:
+                print("Entrada inválida. Por favor, ingrese horas en formato numérico.")
+                continue
+        horas_trabajadas.append(horas)
+    return horas_trabajadas
+
+def suma_horas(horas):
+    """
+    La función se usa para calcular la suma total de horas trabajadas por un recurso en la semana.
+    """
+    return sum(horas)
+
+def clasificar_jornada(total_horas):
+    """
+    La función se usa para clasificar la jornada laboral según el total de horas trabajadas.
+    """
+    if total_horas <= 40:
+        return "Horario estándar"
+    else:
+        return "Sobretiempo"
+
+def imprimir_tabla(matriz_horas):
+    """
+    La función imprime la matriz con los cuatro recursos y sus horas trabajadas en cada día en
+    formato de tabla.
+    """
+    encabezado_principal = ["Nombre del recurso", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes"]
+    print("\nTabla de horas trabajadas:")
+    print("{:<22} {:<10} {:<10} {:<10} {:<10} {:<10}".format(*encabezado_principal))
+    for fila in matriz_horas:
+        print("{:<22} {:<10} {:<10} {:<10} {:<10} {:<10}".format(*fila))
+
+def menu_principal():
+    matriz_horas = []
+    matriz_clasificacion = []
+    for j in range (1, 5):
+        while True:
+            """
+            Este bucle while se usa para validar la entrada del usuario, asegurando que se ingrese
+            un nombre válido para cada recurso. Si el usuario ingresa un nombre vacío o un nombre con
+            más de 20 caracteres, se le pedirá que ingrese nuevamente el valor.
+            """
+            recurso = input(f"Ingrese el nombre del recurso {j}: ").strip()
+            n = len(recurso)
+            if n < 1 or n > 20:
+                print("El nombre del recurso debe tener entre 1 y 20 caracteres. Intente nuevamente.")
+                continue
+            else:
+                break
+        horas = horas_recurso(recurso)
+        total_horas = suma_horas(horas)
+        clasificacion = clasificar_jornada(total_horas)
+        fila = [recurso] + horas
+        matriz_horas.append(fila)
+        matriz_clasificacion.append((recurso, total_horas, clasificacion))
+    imprimir_tabla(matriz_horas)
+    print("\nClasificación de jornadas:")
+    for recurso, total_horas, clasificacion in matriz_clasificacion:
+        print(f"{recurso}: {total_horas} horas - {clasificacion}")
+if __name__ == "__main__":
+    menu_principal()
